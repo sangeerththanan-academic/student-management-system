@@ -8,8 +8,11 @@ import LandingPage from "../pages/LandingPage";
 import LoginPage from "../pages/LoginPage";
 import DashboardPage from "../pages/DashboardPage";
 import StudentDashboardPage from "../pages/StudentDashboardPage";
+import StudentsView from "../pages/admin/StudentsView";
+import CoursesView from "../pages/admin/CoursesView";
 
 import ProtectedRoute from "./ProtectedRoute";
+import { Navigate } from "react-router-dom";
 
 function AppRoutes() {
 
@@ -35,7 +38,11 @@ function AppRoutes() {
                             <DashboardPage />
                         </ProtectedRoute>
                     }
-                />
+                >
+                    <Route index element={<Navigate to="students" replace />} />
+                    <Route path="students" element={<StudentsView />} />
+                    <Route path="courses" element={<CoursesView />} />
+                </Route>
 
                 <Route
                     path="/student-dashboard"

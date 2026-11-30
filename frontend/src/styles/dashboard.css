@@ -10,6 +10,17 @@
     transition: background var(--theme-transition);
 }
 
+.dashboard-body {
+    min-height: calc(100vh - 80px);
+    display: flex;
+}
+
+.dashboard-content {
+    flex: 1;
+    width: auto;
+    max-width: none;
+}
+
 
 /* =========================================================
    Header
@@ -716,10 +727,69 @@
 
 
 /* =========================================================
+   Courses
+   ========================================================= */
+
+.course-form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    padding: 25px;
+}
+
+.course-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.course-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.course-form .form-group label {
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.course-form .form-group input,
+.course-form .form-group textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--input-border);
+    border-radius: 7px;
+    outline: none;
+    color: var(--input-text);
+    background: var(--input-bg);
+    resize: vertical;
+}
+
+.course-form .form-group input:focus,
+.course-form .form-group textarea:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.course-description-group {
+    grid-column: 1 / -1;
+}
+
+.courses-table {
+    min-width: 650px;
+}
+
+
+/* =========================================================
    Responsive
    ========================================================= */
 
 @media (max-width: 800px) {
+
+    .dashboard-body {
+        flex-direction: column;
+    }
 
     .dashboard-header {
         align-items: flex-start;
@@ -750,6 +820,10 @@
     }
 
     .student-form {
+        grid-template-columns: 1fr;
+    }
+
+    .course-form {
         grid-template-columns: 1fr;
     }
 

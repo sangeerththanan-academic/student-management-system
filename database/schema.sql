@@ -67,6 +67,22 @@ CREATE TABLE IF NOT EXISTS students (
         ON DELETE RESTRICT
 );
 
+-- ============================================================
+-- 3. COURSES TABLE
+-- Stores course records managed from the Admin Dashboard
+-- ============================================================
+
+CREATE TABLE IF NOT EXISTS courses (
+    course_id INT AUTO_INCREMENT PRIMARY KEY,
+    course_code VARCHAR(50) NOT NULL UNIQUE,
+    course_name VARCHAR(150) NOT NULL,
+    description TEXT,
+    credits INT UNSIGNED NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP
+);
+
 -- img stor url
 ALTER TABLE users
 ADD COLUMN profile_img_url VARCHAR(500) DEFAULT NULL;

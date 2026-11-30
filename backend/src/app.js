@@ -4,6 +4,7 @@ const path = require("path");
 
 const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
+const courseRoutes = require("./routes/courseRoutes");
 
 const app = express();
 
@@ -34,6 +35,9 @@ app.use("/api/auth", authRoutes);
 
 // Student routes
 app.use("/api/students", studentRoutes);
+
+// Course routes
+app.use("/api/courses", courseRoutes);
 
 
 // 404 Handler
